@@ -103,7 +103,7 @@ fn sample(grid: &Grid, col: f64, row: f64) -> Option<f64> {
             wsum += w;
         }
     }
-    (wsum > 0.0).then(|| acc / wsum)
+    (wsum > 0.0).then_some(acc / wsum)
 }
 
 /// Value (mm) of the cell containing fractional grid coordinates.

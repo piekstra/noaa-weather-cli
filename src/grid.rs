@@ -297,7 +297,7 @@ impl Grid {
     pub fn mm_at(&self, lat: f64, lon: f64) -> Option<f64> {
         let (c, r) = self.geom.cell_at(lat, lon)?;
         let v = self.tenths[r * self.geom.nx + c];
-        (v != MISSING).then(|| v as f64 / 10.0)
+        (v != MISSING).then_some(v as f64 / 10.0)
     }
 
     /// A grid `k` times coarser, for showing a wide area. Each new cell is the
