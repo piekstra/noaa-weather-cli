@@ -969,10 +969,7 @@ impl<S: Source> Toolset for WxTools<S> {
                 "Rainfall at a place",
                 "How much rain fell at one place over a window; set step to see when, as a bar \
                  per hour or quarter hour, oldest first, in items. Use it for rainfall already \
-                 fallen. Returns from, to, cut_short, inches, final_hours, provisional_hours, \
-                 radar_hours, missing_hours, radar_quarters, missing_quarters, provisional, note \
-                 and items of from, inches and quality; detailed adds mm, area_wettest_inches, \
-                 area_mean_inches and ends.",
+                 fallen. detailed adds mm, area_wettest_inches, area_mean_inches and ends.",
             )
             .input::<RainArgs>()
             .output::<RainOut>(),
@@ -980,8 +977,7 @@ impl<S: Source> Toolset for WxTools<S> {
                 FORECAST_TOOL,
                 "NWS forecast for a place",
                 "The forecast for one place in the US, nearest period first. Use it for what the \
-                 weather will do. Returns location, updated and items of name, temperature_f, \
-                 precip_chance_pct, wind and short; detailed adds start, end and detailed.",
+                 weather will do. detailed adds start, end and detailed.",
             )
             .input::<ForecastArgs>()
             .output::<ForecastOut>(),
@@ -989,10 +985,8 @@ impl<S: Source> Toolset for WxTools<S> {
                 CONDITIONS_TOOL,
                 "Current conditions near a place",
                 "The latest observation from the nearest station with a fresh one. Use it for \
-                 what the weather is doing now. Returns station_name, distance_mi, observed_at, \
-                 summary, temperature_f, humidity_pct, wind_mph, wind_gust_mph and \
-                 precip_last_hour_in; detailed adds station, dewpoint_f, pressure_mb and \
-                 visibility_mi.",
+                 what the weather is doing now. detailed adds station, dewpoint_f, pressure_mb \
+                 and visibility_mi.",
             )
             .input::<ConditionsArgs>()
             .output::<ConditionsOut>(),
@@ -1000,9 +994,8 @@ impl<S: Source> Toolset for WxTools<S> {
                 ALERTS_TOOL,
                 "Active NWS alerts",
                 "Active watches, warnings and advisories for a place or area. Use it for whether \
-                 anything is in effect; an empty list means nothing is. Returns at and items of \
-                 event, severity, headline, area and ends; detailed adds id, urgency, onset, \
-                 description and instruction.",
+                 anything is in effect; an empty list means nothing is. detailed adds id, \
+                 urgency, onset, description and instruction.",
             )
             .input::<AlertsArgs>()
             .output::<AlertsOut>(),
